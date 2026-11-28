@@ -686,3 +686,74 @@ function renderEnvelopes(d){
       +'<span><h3>'+esc(c.name)+'</h3><span class="lim">Limit '+fmt(limit)+' / month</span></span></span>'
       +'<span class="amt"><span class="sp num">'+fmt(spent)+'</span><span class="of">of '+fmt(limit)+'</span></span>'
       +'<span class="bar"><i class="'+(spent>limit?'over':'')+'" style="width:'+pct+'%"></i></span>'
+      +'<span class="foot"><span class="left"><b>'+fmt(left)+'</b> left</span><span class="pace '+pace.cls+'">'+pace.label+'</span></span>'
+      +'</button>';
+  });
+  grid.innerHTML=html;
+  grid.querySelectorAll('.env').forEach(function(btn){
+    btn.addEventListener('click',function(){ openEnvSheet(btn.getAttribute('data-cat')); });
+  });
+}
+/* ---------- render: log ---------- */
+function renderLog(){
+  var list=$('logList'); if(!list) return;
+  var hint=$('logHint');
+  if(hint){ hint.textContent=state.expenses.length+' spends \u00B7 newest first \u00B7 tap the \u00D7 to remove one.'; }
+  if(!state.expenses.length){
+    list.innerHTML='<div class="empty">Nothing logged yet this month.<br>Add your first spend on the left \u2014 it takes ten seconds.</div>';
+    return;
+  }
+  var sorted=state.expenses.slice().sort(function(a,b){ return b.d.localeCompare(a.d)||b.id.localeCompare(a.id); });
+  var html='', lastDay='';
+  sorted.forEach(function(e){
+    if(e.d!==lastDay){
+      lastDay=e.d;
+      var isToday=e.d===todayStr();
+      html+='<div class="log-day">'+(isToday?'Today, ':'')+fmtFull(e.d)+'</div>';
+    }
+    var c=catById(e.cat);
+    html+='<div class="log-row"><span class="ic" style="background:'+c.bg+'">'+icon(c.icon,c.color)+'</span>'
+      +'<span class="n"><b>'+esc(e.note)+'</b><span>'+esc(c.name)+' \u00B7 '+(e.mode||'UPI')+'</span></span>'
+      +'<span class="a num">'+fmt(e.amt)+'</span>'
+      +'<button type="button" class="x" data-del="'+e.id+'" aria-label="Remove '+esc(e.note)+'">&times;</button></div>';
+  });
+  list.innerHTML=html;
+  list.querySelectorAll('[data-del]').forEach(function(btn){
+    btn.addEventListener('click',function(){ deleteExpense(btn.getAttribute('data-del')); });
+  });
+}
+/* ---------- render: chart + streak ---------- */
+function last14Days(d){
+  var out=[];
+  for(var i=13;i>=0;i--){
+    var dt=new Date(d.y,d.m,d.day-i);
+    var key=dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2);
+    out.push({key:key,label:dt.getDate()+' '+MONTH_SHORT[dt.getMonth()],amt:daySpend(key)});
+  }
+  return out;
+}
+function renderChart(d){
+  var cv=$('dayChart'); if(!cv) return;
+  var data=last14Days(d);
+  var daily=Math.round(d.budget/d.dim);
+  var ctx=null;
+  try{ ctx=cv.getContext('2d'); }catch(e){ ctx=null; }
+  if(!ctx){
+    /* jsdom / no-canvas environment: leave the canvas blank, numbers stay in text. */
+    var note=$('chartNote');
+    if(note && !note.dataset.fallback){
+      note.dataset.fallback='1';
+      var biggest=data.slice().sort(function(a,b){return b.amt-a.amt;})[0];
+      var zeroDays=data.filter(function(x){return x.amt===0;}).length;
+      note.textContent='Biggest day: '+biggest.label+', '+fmt(biggest.amt)+'. '+zeroDays+' of the last 14 days had no spending.';
+    }
+    return;
+  }
+  var W=cv.width,H=cv.height,pad=8;
+  var max=Math.max(daily*1.4,Math.max.apply(null,data.map(function(x){return x.amt;}))*1.15,100);
+  var bw=(W-pad*2)/data.length;
+  ctx.clearRect(0,0,W,H);
+  /* daily budget line */
+  var ly=H-24-(daily/max)*(H-48);
+  ctx.setLineDash([5,4]); ctx.strokeStyle='#a97b2f'; ctx.lineWidth=1.5;
+  ctx.beginPath(); ctx.moveTo(pad,ly); ctx.lineTo(W-pad,ly); ctx.stroke(); ctx.setLineDash([]);
