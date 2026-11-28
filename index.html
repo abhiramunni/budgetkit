@@ -317,3 +317,55 @@ footer.site .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify
               </div>
               <div>
                 <label for="fMode">Paid by</label>
+                <select id="fMode">
+                  <option>UPI</option><option>Cash</option><option>Card</option><option>Net banking</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="field">
+            <button class="btn gold" type="submit" style="width:100%;justify-content:center">Add to the log</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <h3>This month&rsquo;s spends</h3>
+        <p class="hint" id="logHint">23 spends &middot; newest first &middot; tap the &times; to remove one.</p>
+        <div id="logList"></div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>How the month is going</h2>
+    <p class="sub">Daily spending for the last two weeks against your daily budget line of <b>&#8377;1,000 a day</b>. A tall bar is not a failure &mdash; rent week and festival week always spike. What matters is the total.</p>
+    <div class="split">
+      <div class="card chart-card">
+        <h3>Daily spends, last 14 days</h3>
+        <canvas id="dayChart" width="640" height="190" aria-label="Bar chart of daily spending for the last 14 days"></canvas>
+        <div class="legend">
+          <span><i style="background:#c99a3f"></i>Spent that day</span>
+          <span><i style="background:#c05b2e"></i>Over the &#8377;1,000 daily line</span>
+          <span><i style="background:transparent;border-top:2px dashed #a97b2f;width:14px"></i>Daily budget &#8377;1,000</span>
+        </div>
+        <p class="small muted" style="margin-top:10px" id="chartNote">Biggest day: 9 Nov, &#8377;2,450 (electricity bill). Quietest stretch: 25&ndash;28 Nov, &#8377;0.</p>
+      </div>
+      <div class="card">
+        <h3>No-spend streak</h3>
+        <p class="hint">Days in a row with nothing logged. A zero day is the cheapest win in budgeting.</p>
+        <div style="margin-top:16px"><span class="streak-big num" id="streakNum">4 <small>days</small></span></div>
+        <p style="margin-top:8px" id="streakLine">25, 26, 27 and 28 November &mdash; nothing spent. Your longest this month: 4 days.</p>
+        <div style="margin-top:16px;border-top:1px dashed var(--line);padding-top:14px">
+          <div class="k" style="font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)">This month, by the numbers</div>
+          <p class="small" style="margin-top:8px" id="monthNums">6 days with no spending &middot; 22 days with spending &middot; average &#8377;780 a day &middot; biggest single spend &#8377;2,450.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="block">
+    <h2>Bills coming up &amp; one small cut</h2>
+    <p class="sub">Fixed costs live here, not in the envelopes &mdash; rent and the monthly bills are the same every month, so they get their own list. Tick one off the moment you pay it.</p>
+    <div class="split">
+      <div class="card">
+        <h3>Bills due</h3>
+        <p class="hint">Rent sits outside your spending budget &mdash; it is a fixed cost, not a choice you make daily.</p>
+        <div id="billList" style="margin-top:6px"></div>
