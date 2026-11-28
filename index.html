@@ -976,3 +976,76 @@ function copySummary(){
   if(unpaid.length){ lines.push('Bills still due: '+unpaid.map(function(b){ return b.name+' '+fmt(b.amt); }).join(', ')+'.'); }
   var text=lines.join('\n');
   function done(){ toast('Month summary copied.'); }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){ fallbackCopy(text); done(); });
+  } else { fallbackCopy(text); done(); }
+}
+function fallbackCopy(text){
+  try{
+    var ta=document.createElement('textarea');
+    ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+  }catch(e){}
+}
+function removeSamples(){
+  var beforeE=state.expenses.length, beforeB=state.bills.length;
+  state.expenses=state.expenses.filter(function(e){ return !e.sample; });
+  state.bills=state.bills.filter(function(b){ return !b.sample; });
+  state.samples=false;
+  save(); renderAll();
+  toast('Removed '+(beforeE-state.expenses.length)+' sample spends and '+(beforeB-state.bills.length)+' sample bills. Your own entries stayed.');
+}
+var eraseArmed=false, eraseTimer=null;
+function eraseAll(){
+  if(!eraseArmed){
+    eraseArmed=true;
+    $('eraseBtn').textContent='Tap again to erase everything';
+    toast('Tap Erase again to confirm \u2014 this cannot be undone.');
+    eraseTimer=setTimeout(function(){
+      eraseArmed=false;
+      var b=$('eraseBtn'); if(b) b.textContent='Erase everything';
+    },4000);
+    return;
+  }
+  clearTimeout(eraseTimer); eraseArmed=false;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  try{ localStorage.removeItem(SEEN); }catch(e){}
+  state=defaultState();
+  state.expenses=[]; state.bills=[]; state.samples=false;
+  save(); renderAll();
+  var b=$('eraseBtn'); if(b) b.textContent='Erase everything';
+  toast('Everything erased. A fresh month starts now.');
+}
+/* ---------- coach + intro ---------- */
+var COACH=[
+ {t:'First, your three numbers', p:'Income, spending budget and pay day are already filled in as examples. Change them in Settings \u2014 everything else in the app follows.'},
+ {t:'Envelopes do the work', p:'Tap any envelope to change its limit or see what went into it. Under pace is good; over pace means the pot is emptying faster than the month.'},
+ {t:'Log it in ten seconds', p:'Amount, envelope, what it was \u2014 done. The safe-to-spend number, the chart and the envelopes all update from that one list.'}
+];
+var coachStep=0;
+function showCoach(step){
+  coachStep=step;
+  $('coachStep').textContent='Step '+(step+1)+' of 3';
+  $('coachTitle').textContent=COACH[step].t;
+  $('coachText').textContent=COACH[step].p;
+  $('coachNext').textContent=step===2?'Done':'Next';
+  document.querySelectorAll('.coach .steps i').forEach(function(el,i){
+    el.classList.toggle('on',i<=step);
+  });
+  $('coachBack').classList.add('open');
+}
+function hideCoach(){ $('coachBack').classList.remove('open'); }
+function hideIntro(){
+  var intro=$('intro'); if(intro) intro.classList.add('hide');
+}
+function startIntro(){
+  var intro=$('intro'); if(!intro) return;
+  var seen=null;
+  try{ seen=localStorage.getItem(SEEN); }catch(e){}
+  if(seen){ intro.classList.add('quick'); }
+  try{ localStorage.setItem(SEEN,'1'); }catch(e){}
+  var done=false;
+  function finish(){ if(!done){ done=true; hideIntro(); } }
+  intro.addEventListener('click',finish);
+  intro.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); finish(); } });
