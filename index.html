@@ -260,3 +260,60 @@ footer.site .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify
         <div class="big num" id="safeToday">&#8377;2,720 <small>a day, safely</small></div>
         <p id="safeLine"><b>&#8377;8,160 left</b> of your &#8377;30,000 November budget &middot; 3 days left, today included. Spend up to &#8377;2,720 a day and the month still ends on zero.</p>
       </div>
+      <button class="btn gold" id="addQuickBtn" type="button">Log a spend</button>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats" id="statsStrip">
+    <div class="stat"><div class="k">Income this month</div><div class="v num" id="stIncome">&#8377;45,000</div><div class="s" id="stIncomeSub">Pay day: 1st of the month</div></div>
+    <div class="stat"><div class="k">Budget for spending</div><div class="v num" id="stBudget">&#8377;30,000</div><div class="s" id="stBudgetSub">6 envelopes &middot; rent sits outside</div></div>
+    <div class="stat"><div class="k">Spent so far</div><div class="v num" id="stSpent">&#8377;21,840</div><div class="s" id="stSpentSub">73% of budget &middot; day 28 of 30</div></div>
+    <div class="stat"><div class="k">Left to spend</div><div class="v num" id="stLeft">&#8377;8,160</div><div class="s" id="stLeftSub">Cushion after budget + rent: &#8377;3,000</div></div>
+  </div>
+
+  <div class="payday">
+    <div class="ic" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#e8a33d" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+    </div>
+    <div>
+      <h3>Next pay day: <span id="payDateLabel">1 December 2026</span></h3>
+      <p>Your salary lands on the 1st. The budget resets the same morning &mdash; last month&rsquo;s numbers are kept as a one-line summary.</p>
+    </div>
+    <div class="count"><div class="t num" id="payCount">3 days</div><div class="l">until pay day</div></div>
+  </div>
+  <section class="block" id="envSection">
+    <h2>Your envelopes</h2>
+    <p class="sub">Six pots of money, each with its own limit. Tap any envelope to change its limit or see what went into it. <b>Under pace</b> means you have spent less than the days gone by &mdash; <b>over pace</b> means the pot is emptying faster than the month.</p>
+    <div class="env-grid" id="envGrid"></div>
+  </section>
+
+  <section class="block" id="logSection">
+    <h2>Log it, then forget it</h2>
+    <p class="sub">Ten seconds after you pay, while you still remember it. The envelopes, the chart and the safe-to-spend number all update from this one list.</p>
+    <div class="split">
+      <div class="card">
+        <h3>Add a spend</h3>
+        <p class="hint">Amount first, category second. The date defaults to today.</p>
+        <form id="addForm" autocomplete="off">
+          <div class="field">
+            <label for="fAmt">How much? (&#8377;)</label>
+            <input id="fAmt" type="number" inputmode="decimal" min="1" max="1000000" step="1" placeholder="e.g. 240" required>
+          </div>
+          <div class="field">
+            <label>Which envelope?</label>
+            <div class="cat-pills" id="catPills" role="group" aria-label="Category"></div>
+          </div>
+          <div class="field">
+            <label for="fNote">What was it?</label>
+            <input id="fNote" type="text" maxlength="60" placeholder="e.g. DMart groceries" required>
+          </div>
+          <div class="field">
+            <div class="row2">
+              <div>
+                <label for="fDate">Date</label>
+                <input id="fDate" type="date" required>
+              </div>
+              <div>
+                <label for="fMode">Paid by</label>
