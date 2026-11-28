@@ -72,3 +72,44 @@ header.site .spacer{flex:1}
 .hero h1{font-size:clamp(38px,6.4vw,64px);line-height:1.04;font-weight:900;max-width:640px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
 .hero h1 em{color:#f4d98a;font-style:normal}
 .hero .lede{margin-top:12px;font-size:17px;color:#f3e8d3;max-width:560px}
+.safe-card{margin-top:22px;background:rgba(255,253,247,.97);color:var(--ink);border-radius:var(--r);box-shadow:var(--shadow);padding:20px 22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.safe-card .ring{flex:0 0 auto}
+.safe-card .ring svg{transform:rotate(-90deg)}
+.safe-card .ring .rv{font-family:Fraunces,serif;font-size:15px;font-weight:700;fill:var(--ink)}
+.safe-card .txt{flex:1;min-width:220px}
+.safe-card .txt .big{font-family:Fraunces,serif;font-size:clamp(30px,5vw,40px);font-weight:900;line-height:1.05}
+.safe-card .txt .big small{font-size:16px;font-weight:700;color:var(--ink2)}
+.safe-card .txt p{color:var(--ink2);font-size:14px;margin-top:4px}
+.safe-card .txt p b{color:var(--ink)}
+/* ---------- stats strip ---------- */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow-sm)}
+.stat .k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2)}
+.stat .v{font-family:Fraunces,serif;font-size:26px;font-weight:900;margin-top:4px}
+.stat .s{font-size:12.5px;color:var(--ink2);margin-top:2px}
+.stat.hot{border-color:#e5b8a8;background:#fff8f4}
+.stat.hot .v{color:var(--terra)}
+.payday{margin-top:18px;background:linear-gradient(120deg,#241708,#4a2f08 70%,#6b4a17);color:#f8efdd;border-radius:var(--r);padding:18px 22px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;box-shadow:var(--shadow)}
+.payday .ic{width:46px;height:46px;border-radius:14px;background:rgba(232,163,61,.18);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.payday h3{font-size:20px}
+.payday p{color:#d9c49a;font-size:14px}
+.payday .count{margin-left:auto;text-align:right}
+.payday .count .t{font-family:Fraunces,serif;font-size:30px;font-weight:900;color:#f4d98a}
+.payday .count .l{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d9c49a;font-weight:700}
+/* ---------- sections ---------- */
+section.block{margin-top:34px}
+section.block>h2{font-size:28px;font-weight:900}
+section.block>.sub{color:var(--ink2);font-size:15px;margin-top:4px;max-width:640px}
+section.block>.sub b{color:var(--ink)}
+/* ---------- envelopes ---------- */
+.env-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.env{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;box-shadow:var(--shadow-sm);cursor:pointer;transition:transform .15s,box-shadow .15s;text-align:left;width:100%}
+.env:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
+.env .top{display:flex;align-items:center;gap:10px}
+.env .ic{width:42px;height:42px;border-radius:13px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.env h3{font-size:17px}
+.env .lim{font-size:12.5px;color:var(--ink2)}
+.env .amt{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
+.env .amt .sp{font-family:Fraunces,serif;font-size:24px;font-weight:900}
+.env .amt .of{font-size:13px;color:var(--ink2)}
+.env .bar{height:9px;background:#efe4cb;border-radius:99px;margin-top:10px;overflow:hidden}
