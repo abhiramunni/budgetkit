@@ -633,3 +633,56 @@ function derived(){
   var elapsed=day/dim;
   var rentAmt=0; state.bills.forEach(function(b){ if(b.name==='House rent') rentAmt=b.amt; });
   var cushion=Math.max(0,state.income-budget-rentAmt);
+  var pay=new Date(y,m,state.payday);
+  if(pay<=now){ pay=new Date(y,m+1,state.payday); }
+  var payDays=Math.ceil((pay-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+  return {now:now,y:y,m:m,dim:dim,day:day,spent:spent,budget:budget,left:left,
+    daysLeftIncl:daysLeftIncl,safe:safe,elapsed:elapsed,cushion:cushion,pay:pay,payDays:payDays};
+}
+/* ---------- render: hero + stats + payday ---------- */
+function renderHero(d){
+  $('monthChip').textContent=monthLabel(state.month);
+  $('safeChip').textContent=fmt(d.safe)+' a day';
+  var pct=d.budget>0?Math.round(100*d.spent/d.budget):0;
+  var leftPct=Math.max(0,100-pct);
+  $('safePct').textContent=leftPct+'%';
+  $('safeRing').setAttribute('stroke-dashoffset',(251.3*(pct/100)).toFixed(1));
+  $('safeRing').setAttribute('stroke', pct>100?'#a83a22':'#b07d2b');
+  $('safeToday').innerHTML=fmt(d.safe)+' <small>a day, safely</small>';
+  $('safeLine').innerHTML='<b>'+fmt(d.left)+' left</b> of your '+fmt(d.budget)+' '+monthLabel(state.month)+' budget &middot; '+d.daysLeftIncl+' day'+(d.daysLeftIncl===1?'':'s')+' left, today included. Spend up to '+fmt(d.safe)+' a day and the month still ends on zero.';
+  $('stIncome').textContent=fmt(state.income);
+  $('stIncomeSub').textContent='Pay day: '+ordinal(state.payday)+' of the month';
+  $('stBudget').textContent=fmt(d.budget);
+  $('stBudgetSub').textContent=CATS.length+' envelopes \u00B7 rent sits outside';
+  $('stSpent').textContent=fmt(d.spent);
+  $('stSpentSub').textContent=pct+'% of budget \u00B7 day '+d.day+' of '+d.dim;
+  $('stLeft').textContent=fmt(d.left);
+  $('stLeftSub').textContent='Cushion after budget + rent: '+fmt(d.cushion);
+  var stLeftCard=$('stLeft').closest('.stat');
+  if(stLeftCard){ stLeftCard.classList.toggle('hot', d.left<=0); }
+  $('payDateLabel').textContent=d.pay.getDate()+' '+MONTH_NAMES[d.pay.getMonth()]+' '+d.pay.getFullYear();
+  $('payCount').textContent=d.payDays+(d.payDays===1?' day':' days');
+}
+function ordinal(n){ return n+({1:'st',2:'nd',3:'rd'}[n]||'th'); }
+/* ---------- render: envelopes ---------- */
+function paceFor(spent,limit,elapsed){
+  if(limit<=0) return {cls:'warn',label:'No limit set'};
+  var frac=spent/limit;
+  if(frac>1) return {cls:'over',label:'Over by '+fmt(spent-limit)};
+  if(frac>elapsed+0.07) return {cls:'warn',label:'Over pace'};
+  return {cls:'ok',label:'Under pace'};
+}
+function renderEnvelopes(d){
+  var grid=$('envGrid'); if(!grid) return;
+  var html='';
+  CATS.forEach(function(c){
+    var limit=state.cats[c.id]||0;
+    var spent=spentByCat(c.id);
+    var left=Math.max(0,limit-spent);
+    var pct=limit>0?Math.min(100,Math.round(100*spent/limit)):0;
+    var pace=paceFor(spent,limit,d.elapsed);
+    html+='<button type="button" class="env" data-cat="'+c.id+'" aria-label="'+esc(c.name)+', spent '+fmt(spent)+' of '+fmt(limit)+'">'
+      +'<span class="top"><span class="ic" style="background:'+c.bg+'">'+icon(c.icon,c.color)+'</span>'
+      +'<span><h3>'+esc(c.name)+'</h3><span class="lim">Limit '+fmt(limit)+' / month</span></span></span>'
+      +'<span class="amt"><span class="sp num">'+fmt(spent)+'</span><span class="of">of '+fmt(limit)+'</span></span>'
+      +'<span class="bar"><i class="'+(spent>limit?'over':'')+'" style="width:'+pct+'%"></i></span>'
