@@ -195,3 +195,68 @@ footer.site .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify
 .coach-back.open{display:flex}
 .coach{background:var(--paper);border-radius:22px;max-width:460px;width:100%;padding:26px;box-shadow:var(--shadow)}
 .coach h3{font-size:23px;margin-top:8px}
+.coach p{color:var(--ink2);margin-top:8px;font-size:15px}
+.coach .steps{display:flex;gap:6px;margin-top:18px}
+.coach .steps i{flex:1;height:5px;border-radius:99px;background:#e4d5ba}
+.coach .steps i.on{background:var(--bronze)}
+.coach .nav{display:flex;gap:10px;margin-top:20px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,80px);background:var(--ink);color:#fbf3e2;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;z-index:180;transition:transform .3s;box-shadow:var(--shadow);max-width:92vw;text-align:center}
+#toast.show{transform:translate(-50%,0)}
+.hidden{display:none!important}
+@media (max-width:860px){
+  .env-grid,.guide-grid,.settings-grid{grid-template-columns:repeat(2,1fr)}
+  .split{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .payday .count{margin-left:0;text-align:left}
+}
+@media (max-width:520px){
+  .env-grid,.guide-grid,.settings-grid{grid-template-columns:1fr}
+  .hero{min-height:520px}
+  .safe-card{padding:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero img.bg,.photoband img{animation:none}
+  #intro .coin{animation:none}
+}
+</style>
+</head>
+<body>
+<div id="intro" role="button" aria-label="Skip intro" tabindex="0">
+  <div class="coin">&#8377;</div>
+  <h1>Budget<span>Kit</span></h1>
+  <p>Your month, in rupees. No spreadsheets, no guilt trips.</p>
+  <div class="bar"><i></i></div>
+  <div class="skip">Tap to skip</div>
+</div>
+<header class="site">
+  <div class="wrap">
+    <a class="logo" href="#" onclick="return false" aria-label="BudgetKit home">
+      <span class="mark">&#8377;</span>
+      <span><b>BudgetKit</b><small>YOUR MONTH IN RUPEES</small></span>
+    </a>
+    <div class="spacer"></div>
+    <span class="chip"><span class="dot"></span><span id="monthChip">November 2026</span></span>
+    <span class="chip num" id="safeChip">&#8377;2,720 a day</span>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <img class="bg" src="budgetkit-hero.webp" alt="A wooden desk at golden hour with a ledger, leather wallet, coins and filter coffee" onerror="this.style.display='none'">
+  <div class="shade"></div>
+  <div class="wrap">
+    <p class="eyebrow" style="color:#f4d98a">Envelope budgeting &middot; On your device only</p>
+    <h1>Your month, <em>in rupees.</em></h1>
+    <p class="lede">Split the month into envelopes, log what you spend in ten seconds, and always know the one number that matters: what you can still spend today.</p>
+    <div class="safe-card">
+      <div class="ring">
+        <svg width="92" height="92" viewBox="0 0 92 92" aria-hidden="true">
+          <circle cx="46" cy="46" r="40" fill="none" stroke="#efe4cb" stroke-width="9"/>
+          <circle id="safeRing" cx="46" cy="46" r="40" fill="none" stroke="#b07d2b" stroke-width="9" stroke-linecap="round" stroke-dasharray="251.3" stroke-dashoffset="183.4"/>
+          <text x="46" y="51" text-anchor="middle" class="rv" id="safePct">27%</text>
+        </svg>
+      </div>
+      <div class="txt">
+        <div class="big num" id="safeToday">&#8377;2,720 <small>a day, safely</small></div>
+        <p id="safeLine"><b>&#8377;8,160 left</b> of your &#8377;30,000 November budget &middot; 3 days left, today included. Spend up to &#8377;2,720 a day and the month still ends on zero.</p>
+      </div>
