@@ -900,3 +900,79 @@ function openEnvSheet(catId){
   if(rows.length){
     html+='<div class="field"><label>Latest in this envelope</label>';
     rows.forEach(function(e){
+      html+='<div class="log-row"><span class="n"><b>'+esc(e.note)+'</b><span>'+fmtFull(e.d)+'</span></span><span class="a num">'+fmt(e.amt)+'</span></div>';
+    });
+    html+='</div>';
+  } else {
+    html+='<p class="small muted" style="margin-top:12px">Nothing logged in this envelope yet.</p>';
+  }
+  $('sheetBody').innerHTML=html;
+  $('sheetBack').classList.add('open');
+}
+function closeSheet(){ $('sheetBack').classList.remove('open'); sheetCat=null; }
+function saveSheet(){
+  if(!sheetCat) return;
+  var v=parseInt(($('sheetLimit')||{}).value,10);
+  if(isNaN(v)||v<0){ toast('That limit does not look right.'); return; }
+  state.cats[sheetCat]=v;
+  save(); renderAll(); closeSheet();
+  toast(catName(sheetCat)+' limit set to '+fmt(v)+'.');
+}
+function renderAll(){
+  var d=derived();
+  renderHero(d); renderEnvelopes(d); renderLog(); renderChart(d); renderStreak(d); renderBills(); renderSim();
+  renderGuides();
+  var lm=$('lastMonthLine');
+  if(lm){
+    lm.textContent=state.lastMonth
+      ? 'Last month ('+monthLabel(state.lastMonth.month)+'): spent '+fmt(state.lastMonth.spent)+' of a '+fmt(state.lastMonth.budget)+' budget.'
+      : '';
+  }
+}
+/* ---------- guides ---------- */
+function renderGuides(){
+  var grid=$('guideGrid'); if(!grid || grid.dataset.done) return;
+  grid.dataset.done='1';
+  grid.innerHTML=GUIDES.map(function(g,i){
+    return '<div class="guide"><div class="no">'+('0'+(i+1)).slice(-2)+'</div><h3>'+esc(g.t)+'</h3><p>'+esc(g.p)+'</p></div>';
+  }).join('');
+}
+/* ---------- settings + data tools ---------- */
+function saveSettings(){
+  var inc=parseInt($('setIncome').value,10);
+  var bud=parseInt($('setBudget').value,10);
+  var pd=parseInt($('setPayday').value,10);
+  if(isNaN(inc)||inc<0||isNaN(bud)||bud<0||isNaN(pd)||pd<1||pd>28){
+    toast('Check the three numbers \u2014 pay day must be 1 to 28.');
+    return;
+  }
+  state.income=inc; state.payday=pd;
+  /* Scale envelopes proportionally so they still add up to the new budget. */
+  var oldTotal=totalBudget();
+  if(oldTotal>0 && bud!==oldTotal){
+    CATS.forEach(function(c){
+      state.cats[c.id]=Math.round((state.cats[c.id]||0)*bud/oldTotal/50)*50;
+    });
+    /* Fix rounding drift on the largest envelope. */
+    var drift=bud-totalBudget();
+    if(drift!==0){
+      var big=CATS[0]; CATS.forEach(function(c){ if((state.cats[c.id]||0)>(state.cats[big.id]||0)) big=c; });
+      state.cats[big.id]+=drift;
+    }
+  }
+  state.budget=bud;
+  save(); renderAll();
+  toast('Settings saved. Envelopes now add up to '+fmt(bud)+'.');
+}
+function copySummary(){
+  var d=derived();
+  var lines=['My '+monthLabel(state.month)+' budget \u2014 BudgetKit'];
+  lines.push('Income '+fmt(state.income)+' \u00B7 Budget '+fmt(d.budget)+' \u00B7 Spent '+fmt(d.spent)+' \u00B7 Left '+fmt(d.left));
+  lines.push('Safe to spend: '+fmt(d.safe)+' a day for the next '+d.daysLeftIncl+' days.');
+  CATS.forEach(function(c){
+    lines.push('- '+c.name+': '+fmt(spentByCat(c.id))+' of '+fmt(state.cats[c.id]||0));
+  });
+  var unpaid=state.bills.filter(function(b){ return !b.paid; });
+  if(unpaid.length){ lines.push('Bills still due: '+unpaid.map(function(b){ return b.name+' '+fmt(b.amt); }).join(', ')+'.'); }
+  var text=lines.join('\n');
+  function done(){ toast('Month summary copied.'); }
