@@ -369,3 +369,57 @@ footer.site .row{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify
         <h3>Bills due</h3>
         <p class="hint">Rent sits outside your spending budget &mdash; it is a fixed cost, not a choice you make daily.</p>
         <div id="billList" style="margin-top:6px"></div>
+        <p class="small muted" style="margin-top:12px" id="billTotal">5 bills &middot; &#8377;16,748 due before 14 December &middot; none paid yet.</p>
+      </div>
+      <div class="card">
+        <h3>What if I cut a little?</h3>
+        <p class="hint">One small daily habit, priced honestly. No guilt &mdash; just the maths.</p>
+        <div class="field">
+          <label for="simRange">Cut <span id="simAmt">&#8377;150</span> a day</label>
+          <input type="range" id="simRange" min="0" max="500" step="10" value="150" aria-label="Rupees to cut per day">
+          <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--ink2)"><span>&#8377;0</span><span>&#8377;250</span><span>&#8377;500</span></div>
+        </div>
+        <div class="sim-out">
+          <div><div class="k">Saved by 30 Nov</div><div class="v num" id="simMonth">&#8377;450</div></div>
+          <div><div class="k">Saved in a year</div><div class="v num" id="simYear">&#8377;54,750</div></div>
+        </div>
+        <p class="small muted" style="margin-top:12px" id="simLine">Skipping one &#8377;150 coffee a day saves &#8377;450 before this month ends &mdash; and &#8377;54,750 if you keep it up for a year. That is a flight to Italy, or two months of rent.</p>
+      </div>
+    </div>
+  </section>
+  <div class="photoband">
+    <img src="budgetkit-flatlay.webp" alt="Rupee notes, coins, a calculator, a receipt and filter coffee on a wooden table" onerror="this.style.display='none'">
+    <div class="shade"></div>
+    <div class="cap">
+      <h2>The 10-second rule</h2>
+      <p>If logging a spend takes longer than ten seconds, you will stop doing it by Wednesday. Amount, envelope, done &mdash; that is the whole system.</p>
+    </div>
+  </div>
+
+  <section class="block">
+    <h2>Know this, and the budget mostly runs itself</h2>
+    <p class="sub">Six ideas, in plain words. None of them needs a spreadsheet.</p>
+    <div class="guide-grid" id="guideGrid"></div>
+  </section>
+
+  <section class="block">
+    <h2>Your settings</h2>
+    <p class="sub">Change the three numbers and the whole app follows &mdash; envelopes, the safe-to-spend dial and the chart line all recompute.</p>
+    <div class="settings-grid">
+      <div class="card">
+        <h3>Monthly income</h3>
+        <p class="hint">What lands in your account each month.</p>
+        <div class="field"><label for="setIncome">Income (&#8377; / month)</label><input id="setIncome" type="number" min="0" step="500" value="45000"></div>
+      </div>
+      <div class="card">
+        <h3>Spending budget</h3>
+        <p class="hint">Everything except rent. Envelopes must add up to this.</p>
+        <div class="field"><label for="setBudget">Budget (&#8377; / month)</label><input id="setBudget" type="number" min="0" step="500" value="30000"></div>
+      </div>
+      <div class="card">
+        <h3>Pay day</h3>
+        <p class="hint">The day your salary lands. The budget resets that morning.</p>
+        <div class="field"><label for="setPayday">Day of the month</label><input id="setPayday" type="number" min="1" max="28" step="1" value="1"></div>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px">
