@@ -827,3 +827,76 @@ function renderBills(){
     html+='<div class="bill-row'+(b.paid?' paid':'')+'">'
       +'<button type="button" class="tick'+(b.paid?' on':'')+'" data-bill="'+b.id+'" aria-label="Mark '+esc(b.name)+' as '+(b.paid?'unpaid':'paid')+'">'+(b.paid?ICONS.check:'')+'</button>'
       +'<span class="n"><b>'+esc(b.name)+'</b><span>'+esc(b.note)+'</span></span>'
+      +'<span class="a num">'+fmt(b.amt)+'</span></div>';
+  });
+  list.innerHTML=html;
+  list.querySelectorAll('[data-bill]').forEach(function(btn){
+    btn.addEventListener('click',function(){ toggleBill(btn.getAttribute('data-bill')); });
+  });
+  var total=0,unpaid=0;
+  state.bills.forEach(function(b){ total+=b.amt; if(!b.paid) unpaid++; });
+  $('billTotal').textContent=state.bills.length+' bills \u00B7 '+fmt(total)+' due before 14 December \u00B7 '+(unpaid===0?'all paid.':unpaid+' unpaid.');
+}
+function renderSim(){
+  var range=$('simRange'); if(!range) return;
+  var cut=parseInt(range.value,10)||0;
+  var d=derived();
+  var monthSave=cut*d.daysLeftIncl;
+  var yearSave=cut*365;
+  $('simAmt').textContent=fmt(cut);
+  $('simMonth').textContent=fmt(monthSave);
+  $('simYear').textContent=fmt(yearSave);
+  var line=$('simLine');
+  if(line){
+    if(cut===0){
+      line.textContent='Move the slider to price a small daily cut \u2014 even \u20B950 a day is \u20B918,250 a year.';
+    } else {
+      line.textContent='Cutting '+fmt(cut)+' a day saves '+fmt(monthSave)+' before this month ends \u2014 and '+fmt(yearSave)+' if you keep it up for a year. That is a flight to Italy, or two months of rent.';
+    }
+  }
+}
+/* ---------- actions ---------- */
+var selectedCat='food';
+function renderCatPills(){
+  var wrap=$('catPills'); if(!wrap) return;
+  wrap.innerHTML=CATS.map(function(c){
+    return '<button type="button" data-cat="'+c.id+'" class="'+(c.id===selectedCat?'on':'')+'">'+esc(c.name)+'</button>';
+  }).join('');
+  wrap.querySelectorAll('button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      selectedCat=btn.getAttribute('data-cat');
+      wrap.querySelectorAll('button').forEach(function(b){ b.classList.toggle('on',b===btn); });
+    });
+  });
+}
+function addExpense(amt,cat,note,dateStr,mode){
+  amt=Math.round(Number(amt));
+  if(!amt || amt<=0) return false;
+  state.expenses.push({id:'e'+Date.now(), d:dateStr, cat:cat, amt:amt, note:note||'Spend', mode:mode||'UPI', sample:false});
+  save(); renderAll();
+  return true;
+}
+function deleteExpense(id){
+  var before=state.expenses.length;
+  state.expenses=state.expenses.filter(function(e){ return e.id!==id; });
+  if(state.expenses.length!==before){ save(); renderAll(); toast('Spend removed. The envelopes updated.'); }
+}
+function toggleBill(id){
+  state.bills.forEach(function(b){ if(b.id===id) b.paid=!b.paid; });
+  save(); renderBills();
+}
+var sheetCat=null;
+function openEnvSheet(catId){
+  sheetCat=catId;
+  var c=catById(catId);
+  var spent=spentByCat(catId);
+  var limit=state.cats[catId]||0;
+  $('sheetTitle').textContent=c.name;
+  $('sheetSub').textContent='Spent '+fmt(spent)+' of '+fmt(limit)+' this month \u00B7 '+fmt(Math.max(0,limit-spent))+' left in this envelope.';
+  var rows=state.expenses.filter(function(e){ return e.cat===catId; })
+    .slice().sort(function(a,b){ return b.d.localeCompare(a.d); }).slice(0,6);
+  var html='<div class="field"><label for="sheetLimit">Monthly limit for this envelope (&#8377;)</label>'
+    +'<input id="sheetLimit" type="number" min="0" step="100" value="'+limit+'"></div>';
+  if(rows.length){
+    html+='<div class="field"><label>Latest in this envelope</label>';
+    rows.forEach(function(e){
