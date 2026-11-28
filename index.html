@@ -513,3 +513,41 @@ var SEED_EXPENSES=[
  {d:'2026-11-08',cat:'food',  amt:640, note:'Vegetables, KR Market', mode:'Cash'},
  {d:'2026-11-09',cat:'bills', amt:2450,note:'Electricity bill', mode:'UPI'},
  {d:'2026-11-10',cat:'health',amt:850, note:'Pharmacy', mode:'UPI'},
+ {d:'2026-11-11',cat:'travel',amt:1250,note:'Ola airport run', mode:'UPI'},
+ {d:'2026-11-12',cat:'food',  amt:980, note:'DMart groceries', mode:'UPI'},
+ {d:'2026-11-13',cat:'bills', amt:1100,note:'Gas cylinder', mode:'UPI'},
+ {d:'2026-11-14',cat:'shop',  amt:1450,note:'Shoes, sale', mode:'Card'},
+ {d:'2026-11-15',cat:'fun',   amt:1250,note:'Turf booking', mode:'UPI'},
+ {d:'2026-11-16',cat:'food',  amt:750, note:'Swiggy lunch', mode:'UPI'},
+ {d:'2026-11-17',cat:'health',amt:450, note:'Gym day pass', mode:'UPI'},
+ {d:'2026-11-18',cat:'travel',amt:1000,note:'Fuel, Verna', mode:'Card'},
+ {d:'2026-11-19',cat:'bills', amt:1092,note:'Water + maintenance', mode:'UPI'},
+ {d:'2026-11-20',cat:'food',  amt:1100,note:'DMart groceries', mode:'UPI'},
+ {d:'2026-11-21',cat:'shop',  amt:700, note:'T-shirt', mode:'UPI'},
+ {d:'2026-11-22',cat:'fun',   amt:1000,note:'Cafe with friends', mode:'UPI'},
+ {d:'2026-11-24',cat:'food',  amt:900, note:'Zomato dinner', mode:'UPI'}
+];
+/* Fixed costs due around the turn of the month. Total 16,748. */
+var SEED_BILLS=[
+ {name:'House rent', amt:12000, day:1,  note:'BTM Layout flat · due 1 Dec', paid:false},
+ {name:'Wi-Fi',       amt:999,   day:1,  note:'Monthly broadband · due 1 Dec', paid:false},
+ {name:'Mobile recharge', amt:199, day:3, note:'Jio prepaid · due 3 Dec', paid:false},
+ {name:'Electricity', amt:2450,  day:9,  note:'BESCOM · about the same as last month', paid:false},
+ {name:'Gas cylinder',amt:1100,  day:13, note:'Indane refill · due mid-December', paid:false}
+];
+var GUIDES=[
+ {t:'The 50 / 30 / 20 rule', p:'A classic starting split: 50% of income on needs, 30% on wants, 20% on saving. On \u20B945,000 that is \u20B922,500 / \u20B913,500 / \u20B99,000. Treat it as a compass, not a law \u2014 the point is that saving gets a share first.'},
+ {t:'Envelopes, not willpower', p:'Willpower runs out by Thursday. Envelopes do not. Decide the limit once, at the start of the month, and the only daily decision is which envelope a spend comes from.'},
+ {t:'Pay yourself first', p:'Move your saving out on pay day, before the month starts spending it for you. Even \u20B92,000 moved on the 1st beats \u20B95,000 promised for the 30th.'},
+ {t:'The 24-hour rule', p:'Anything over \u20B91,000 that is not food or a bill waits a day. Most of it stops feeling urgent by morning \u2014 and the money stays in its envelope.'},
+ {t:'Track every rupee for 30 days', p:'You do not need to track forever. One honest month shows you the truth: usually one category quietly eating twice what you guessed. Fix that one, and the budget fixes itself.'},
+ {t:'When breaking the budget is OK', p:'A hospital visit, a flight home, a friend\u2019s wedding \u2014 real life breaks budgets. Move money between envelopes, note why, and carry on. A budget that survives a bad week is a good budget.'}
+];
+/* ---------- state ---------- */
+function defaultState(){
+  var cats={}; CATS.forEach(function(c){ cats[c.id]=c.budget; });
+  return {
+    month: monthKey(new Date()),
+    income: 45000, budget: 30000, payday: 1,
+    cats: cats,
+    expenses: SEED_EXPENSES.map(function(e,i){ return {id:'s'+(i+1), d:e.d, cat:e.cat, amt:e.amt, note:e.note, mode:e.mode||'UPI', sample:true}; }),
