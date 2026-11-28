@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#2a1a0e">
+<meta name="description" content="BudgetKit — your month in rupees. Envelopes, a spend log, a safe-to-spend number and bills due, all on your device.">
+<title>BudgetKit — Your Month in Rupees</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700;9..144,900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#faf3e7; --paper2:#f3e8d3; --card:#fffdf7; --ink:#2a1a0e; --ink2:#6b543a;
+  --line:#e4d5ba; --line2:#d9c49a; --bronze:#a97b2f; --gold:#c99a3f; --amber:#e8a33d;
+  --terra:#c05b2e; --terra-soft:#f6e3d8; --sage:#5a7d4f; --sage-soft:#e6ecdd;
+  --red:#a83a22; --red-soft:#f8e3dc; --dark:#241708; --dark2:#3a2410;
+  --shadow:0 10px 30px rgba(42,26,14,.12); --shadow-sm:0 3px 12px rgba(42,26,14,.10);
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,"Times New Roman",serif}
+img{max-width:100%;display:block}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit;font-size:15px;color:var(--ink)}
+a{color:var(--bronze)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 18px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--bronze)}
+.muted{color:var(--ink2)}
+.small{font-size:13px}
+.num{font-variant-numeric:tabular-nums}
+.btn{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px 20px;font-weight:700;font-size:15px;background:var(--ink);color:#fbf3e2;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(42,26,14,.25)}
+.btn.gold{background:linear-gradient(135deg,#d9ab4a,#b07d2b);color:#fff8e8}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line2)}
+.btn.danger{background:transparent;color:var(--red);border:1.5px solid #e5b8a8}
+.btn.sm{padding:8px 14px;font-size:13px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;border:1px solid var(--line);background:#fff}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+/* ---------- intro ---------- */
+#intro{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#241708,#3a2410 55%,#5c3a17);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f8efdd;text-align:center;cursor:pointer;transition:opacity .6s}
+#intro.hide{opacity:0;pointer-events:none}
