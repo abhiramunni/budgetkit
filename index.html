@@ -1049,3 +1049,67 @@ function startIntro(){
   function finish(){ if(!done){ done=true; hideIntro(); } }
   intro.addEventListener('click',finish);
   intro.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); finish(); } });
+  setTimeout(finish, seen?1100:4000);
+}
+/* ---------- init ---------- */
+function init(){
+  load();
+  /* form defaults */
+  var fDate=$('fDate'); if(fDate) fDate.value=todayStr();
+  renderCatPills();
+  renderAll();
+  $('setIncome').value=state.income;
+  $('setBudget').value=totalBudget();
+  $('setPayday').value=state.payday;
+  $('addForm').addEventListener('submit',function(ev){
+    ev.preventDefault();
+    var amt=$('fAmt').value, note=$('fNote').value.trim(), date=$('fDate').value, mode=$('fMode').value;
+    if(!amt || Number(amt)<=0){ toast('Enter an amount first.'); return; }
+    if(!note){ toast('Add a short note \u2014 future-you will thank you.'); return; }
+    if(!date){ toast('Pick a date.'); return; }
+    if(addExpense(amt,selectedCat,note,date,mode)){
+      toast(fmt(Number(amt))+' logged in '+catName(selectedCat)+'.');
+      $('fAmt').value=''; $('fNote').value='';
+      safeScroll($('logList'));
+    }
+  });
+  $('addQuickBtn').addEventListener('click',function(){
+    safeScroll($('addForm')); var a=$('fAmt'); if(a) a.focus();
+  });
+  $('simRange').addEventListener('input',renderSim);
+  $('saveSettingsBtn').addEventListener('click',saveSettings);
+  $('copyBtn').addEventListener('click',copySummary);
+  $('removeSamplesBtn').addEventListener('click',removeSamples);
+  $('eraseBtn').addEventListener('click',eraseAll);
+  $('sheetCloseBtn').addEventListener('click',closeSheet);
+  $('sheetSaveBtn').addEventListener('click',saveSheet);
+  $('sheetBack').addEventListener('click',function(e){ if(e.target===$('sheetBack')) closeSheet(); });
+  $('coachNext').addEventListener('click',function(){
+    if(coachStep>=2){ hideCoach(); } else { showCoach(coachStep+1); }
+  });
+  $('coachSkip').addEventListener('click',hideCoach);
+  startIntro();
+  var seenCoach=null;
+  try{ seenCoach=localStorage.getItem(SEEN); }catch(e){}
+  /* Coach runs once, after the intro, on the very first visit. */
+  if(!seenCoach || seenCoach!=='2'){
+    setTimeout(function(){
+      try{ localStorage.setItem(SEEN,'2'); }catch(e){}
+      showCoach(0);
+    }, seenCoach?1300:4300);
+  }
+}
+/* The script sits at the end of the document, so the whole DOM already exists. */
+init();
+/* Expose a small API for testing and for the console. Nothing here leaves the device. */
+window.BudgetKit={
+  get state(){ return state; },
+  derived:derived, fmt:fmt, sumExpenses:sumExpenses, spentByCat:spentByCat,
+  noSpendStreak:noSpendStreak, paceFor:paceFor, addExpense:addExpense,
+  deleteExpense:deleteExpense, renderAll:renderAll, CATS:CATS,
+  version:'1.0.0'
+};
+})();
+</script>
+</body>
+</html>
