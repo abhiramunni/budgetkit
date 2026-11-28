@@ -42,3 +42,33 @@ a{color:var(--bronze)}
 /* ---------- intro ---------- */
 #intro{position:fixed;inset:0;z-index:200;background:linear-gradient(160deg,#241708,#3a2410 55%,#5c3a17);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f8efdd;text-align:center;cursor:pointer;transition:opacity .6s}
 #intro.hide{opacity:0;pointer-events:none}
+#intro .coin{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f4d98a,#d9ab4a 45%,#9a6d24);display:flex;align-items:center;justify-content:center;font-family:Fraunces,serif;font-size:52px;font-weight:900;color:#4a2f08;box-shadow:0 0 0 6px rgba(217,171,74,.25),0 18px 40px rgba(0,0,0,.45);animation:coinspin 2.6s ease-in-out infinite}
+@keyframes coinspin{0%,100%{transform:rotateY(0) translateY(0)}50%{transform:rotateY(180deg) translateY(-10px)}}
+#intro h1{font-size:clamp(46px,9vw,84px);letter-spacing:.02em;margin-top:18px;color:#f8efdd}
+#intro h1 span{color:var(--amber)}
+#intro p{color:#d9c49a;font-size:17px;margin-top:6px}
+#intro .bar{width:min(280px,70vw);height:4px;background:rgba(248,239,221,.2);border-radius:99px;margin-top:28px;overflow:hidden}
+#intro .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8a33d,#f4d98a);border-radius:99px;animation:fill 3.6s ease forwards}
+@keyframes fill{to{width:100%}}
+#intro .skip{margin-top:22px;font-size:13px;color:#cbb27f;letter-spacing:.08em;text-transform:uppercase;font-weight:700}
+#intro.quick .bar i{animation-duration:1s}
+#intro.quick .coin{animation-duration:1.2s}
+/* ---------- header ---------- */
+header.site{position:sticky;top:0;z-index:60;background:rgba(250,243,231,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:14px;padding-top:12px;padding-bottom:12px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.logo .mark{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#d9ab4a,#9a6d24);display:flex;align-items:center;justify-content:center;color:#fff8e8;font-family:Fraunces,serif;font-weight:900;font-size:22px;box-shadow:var(--shadow-sm)}
+.logo b{font-family:Fraunces,serif;font-size:22px;letter-spacing:.01em}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.22em;color:var(--bronze);font-weight:800}
+header.site .spacer{flex:1}
+.chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:700}
+.chip .dot{background:var(--sage)}
+/* ---------- hero ---------- */
+.hero{position:relative;border-radius:0 0 28px 28px;overflow:hidden;min-height:460px;display:flex;align-items:flex-end;color:#fdf6e7}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kenburns 26s ease-in-out infinite alternate}
+@keyframes kenburns{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-1.5%,-2%)}}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,23,8,.18) 0%,rgba(36,23,8,.28) 45%,rgba(36,23,8,.86) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-top:90px;padding-bottom:34px;width:100%}
+.hero h1{font-size:clamp(38px,6.4vw,64px);line-height:1.04;font-weight:900;max-width:640px;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.hero h1 em{color:#f4d98a;font-style:normal}
+.hero .lede{margin-top:12px;font-size:17px;color:#f3e8d3;max-width:560px}
