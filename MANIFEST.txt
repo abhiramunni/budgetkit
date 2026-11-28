@@ -1,0 +1,27 @@
+BudgetKit — build manifest (28 Nov 2026)
+Repo: abhiramunni/budgetkit — Live: https://abhiramunni.github.io/budgetkit/
+
+Local files:
+- index.html (1,392,237 bytes, embedded-base64 QA version; 2 photos embedded)
+- index-publish.html (63,896 bytes; photos as budgetkit-hero.webp / budgetkit-flatlay.webp)
+- README.md, LICENSE (MIT), qa-test.js (101 assertions, all passing)
+- chunks/c01..c21 (source chunks; build.py assembles index.html)
+- pubchunks/p01..p20 (index-publish.html split at ~3.3 KB for the web-editor paste route)
+- assets/budgetkit-hero.webp (371,244 bytes), assets/budgetkit-flatlay.webp (625,008 bytes)
+
+Publish plan — 27 commits on main, all authored by abhiramunni:
+1 Add README.md
+2 Add hero photo (budgetkit-hero.webp)
+3 Add flat-lay photo (budgetkit-flatlay.webp)
+4-23 Add index.html parts 1-20 (p01 creates, p02-p20 append in order)
+24 Add qa-test.js
+25 Add .nojekyll
+26 Add LICENSE
+27 Add MANIFEST.txt
+
+QA ground truth (28 Nov 2026): 23 seeded spends, total 21,840; budget 30,000;
+left 8,160; safe 2,720/day; pay day 1 Dec (3 days); streak 4 days;
+bills total 16,748; simulator 150/day -> 450/month, 54,750/year.
+QA: 101/101 jsdom assertions, node --check clean, 0 jsdom errors.
+Live-file checks: esc() regex exactly /[&<>"]/g once; 0 "undefined" strings;
+both webp refs once each; no base64 in published file.
