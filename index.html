@@ -482,3 +482,34 @@ var CATS=[
  {id:'food',   name:'Food & groceries', icon:'basket', color:'#c05b2e', bg:'#f6e3d8', budget:8000},
  {id:'travel', name:'Travel',           icon:'bus',    color:'#a97b2f', bg:'#f3e8d3', budget:3500},
  {id:'fun',    name:'Fun & outings',    icon:'ticket', color:'#8a5c10', bg:'#fdf0d3', budget:4000},
+ {id:'bills',  name:'Bills & utilities',icon:'bolt',   color:'#5c4630', bg:'#ece1cd', budget:6000},
+ {id:'shop',   name:'Shopping',         icon:'bag',    color:'#7a4a6e', bg:'#f0e3ec', budget:4500},
+ {id:'health', name:'Health & self',    icon:'heart',  color:'#5a7d4f', bg:'#e6ecdd', budget:4000}
+];
+function catById(id){ for(var i=0;i<CATS.length;i++){ if(CATS[i].id===id) return CATS[i]; } return CATS[0]; }
+function catName(id){ return catById(id).name; }
+
+var ICONS={
+ basket:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.5 11h-11L5 8z"/><path d="M8 8l3.5-5M16 8l-3.5-5M9.5 12v4M14.5 12v4"/></svg>',
+ bus:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M3 11h18M7 21v-4M17 21v-4"/><circle cx="7.5" cy="14.5" r=".5"/><circle cx="16.5" cy="14.5" r=".5"/></svg>',
+ ticket:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-2a2 2 0 0 0 0-4V8z"/><path d="M14 6v2M14 11v2M14 16v2"/></svg>',
+ bolt:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h6l-1 8 9-12h-6l1-8z"/></svg>',
+ bag:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>',
+ heart:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="COLOR" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-9-9c-1.2-2.7.5-6 3.5-6 2 0 3.5 1.2 4.5 3 1-1.8 2.5-3 4.5-3 3 0 4.7 3.3 3.5 6-2 4.5-9 9-9 9z"/></svg>',
+ check:'<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>'
+};
+function icon(key,color){ return (ICONS[key]||ICONS.basket).replace(/COLOR/g,color||'#a97b2f'); }
+/* Seeded November 2026 data. Hand-verified totals:
+   Food 6,420 (7) / Travel 2,980 (4) / Fun 3,150 (3) / Bills 5,840 (5)
+   / Shopping 2,150 (2) / Health 1,300 (2). Grand total 21,840. */
+var SEED_EXPENSES=[
+ {d:'2026-11-01',cat:'bills', amt:999, note:'Wi-Fi bill', mode:'UPI'},
+ {d:'2026-11-02',cat:'food',  amt:1200,note:'DMart groceries', mode:'UPI'},
+ {d:'2026-11-03',cat:'travel',amt:450, note:'Metro card top-up', mode:'UPI'},
+ {d:'2026-11-03',cat:'bills', amt:199, note:'Mobile recharge', mode:'UPI'},
+ {d:'2026-11-05',cat:'food',  amt:850, note:'Swiggy dinner', mode:'UPI'},
+ {d:'2026-11-06',cat:'travel',amt:280, note:'Bus pass', mode:'Cash'},
+ {d:'2026-11-07',cat:'fun',   amt:900, note:'Movie + popcorn', mode:'Card'},
+ {d:'2026-11-08',cat:'food',  amt:640, note:'Vegetables, KR Market', mode:'Cash'},
+ {d:'2026-11-09',cat:'bills', amt:2450,note:'Electricity bill', mode:'UPI'},
+ {d:'2026-11-10',cat:'health',amt:850, note:'Pharmacy', mode:'UPI'},
