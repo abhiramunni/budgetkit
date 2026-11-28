@@ -113,3 +113,44 @@ section.block>.sub b{color:var(--ink)}
 .env .amt .sp{font-family:Fraunces,serif;font-size:24px;font-weight:900}
 .env .amt .of{font-size:13px;color:var(--ink2)}
 .env .bar{height:9px;background:#efe4cb;border-radius:99px;margin-top:10px;overflow:hidden}
+.env .bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#d9ab4a,#b07d2b);transition:width .5s ease}
+.env .bar i.over{background:linear-gradient(90deg,#d4694a,#a83a22)}
+.env .foot{display:flex;justify-content:space-between;align-items:center;margin-top:10px;font-size:13px}
+.env .foot .left{color:var(--ink2)}
+.env .foot .left b{color:var(--ink)}
+.pace{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px}
+.pace.ok{background:var(--sage-soft);color:#3d5c35}
+.pace.warn{background:#fdf0d3;color:#8a5c10}
+.pace.over{background:var(--red-soft);color:var(--red)}
+
+/* ---------- add form + log ---------- */
+.split{display:grid;grid-template-columns:1fr 1.35fr;gap:14px;margin-top:18px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--shadow-sm)}
+.card h3{font-size:19px}
+.card .hint{font-size:13.5px;color:var(--ink2);margin-top:3px}
+.field{margin-top:14px}
+.field label{display:block;font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink2);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1.5px solid var(--line2);border-radius:12px;padding:11px 13px;background:#fffdf8;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--bronze);box-shadow:0 0 0 3px rgba(169,123,47,.18)}
+.field .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.cat-pills button{border:1.5px solid var(--line2);background:#fffdf8;border-radius:999px;padding:8px 13px;font-size:13px;font-weight:700}
+.cat-pills button.on{background:var(--ink);color:#fbf3e2;border-color:var(--ink)}
+.log-day{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);margin:16px 0 8px}
+.log-row{display:flex;gap:12px;align-items:center;padding:11px 4px;border-bottom:1px dashed var(--line)}
+.log-row:last-child{border-bottom:0}
+.log-row .ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.log-row .n{flex:1;min-width:0}
+.log-row .n b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.log-row .n span{font-size:12.5px;color:var(--ink2)}
+.log-row .a{font-family:Fraunces,serif;font-weight:900;font-size:17px;white-space:nowrap}
+.log-row .x{border:0;background:none;color:#b39a78;font-size:19px;line-height:1;padding:4px 6px;border-radius:8px}
+.log-row .x:hover{color:var(--red);background:var(--red-soft)}
+.empty{padding:22px 10px;text-align:center;color:var(--ink2);font-size:14px}
+/* ---------- chart + streak ---------- */
+.chart-card canvas{width:100%;height:190px;display:block;margin-top:8px}
+.legend{display:flex;gap:16px;font-size:12.5px;color:var(--ink2);margin-top:8px;flex-wrap:wrap}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px;vertical-align:-1px}
+.streak-big{font-family:Fraunces,serif;font-size:52px;font-weight:900;line-height:1;color:var(--terra)}
+.streak-big small{font-size:18px;color:var(--ink2)}
+/* ---------- bills + simulator ---------- */
