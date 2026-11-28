@@ -551,3 +551,85 @@ function defaultState(){
     income: 45000, budget: 30000, payday: 1,
     cats: cats,
     expenses: SEED_EXPENSES.map(function(e,i){ return {id:'s'+(i+1), d:e.d, cat:e.cat, amt:e.amt, note:e.note, mode:e.mode||'UPI', sample:true}; }),
+    bills: SEED_BILLS.map(function(b,i){ return {id:'b'+(i+1), name:b.name, amt:b.amt, day:b.day, note:b.note, paid:false, sample:true}; }),
+    samples: true,
+    lastMonth: null
+  };
+}
+var state=null;
+function load(){
+  try{
+    var raw=localStorage.getItem(KEY);
+    if(raw){ state=JSON.parse(raw); }
+  }catch(e){ state=null; }
+  if(!state || !state.expenses){ state=defaultState(); }
+  if(!state.cats){ state.cats={}; CATS.forEach(function(c){ state.cats[c.id]=c.budget; }); }
+  rollover();
+  save();
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){}
+}
+/* If the calendar month has turned, archive last month and start fresh. */
+function rollover(){
+  var cur=monthKey(new Date());
+  if(state.month===cur) return;
+  var spent=sumExpenses(state.expenses);
+  state.lastMonth={month:state.month, spent:spent, budget:totalBudget()};
+  state.month=cur;
+  state.expenses=[];
+  state.bills.forEach(function(b){ b.paid=false; });
+}
+/* ---------- helpers ---------- */
+function $(id){ return document.getElementById(id); }
+function monthKey(d){ return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2); }
+function monthLabel(key){
+  var p=key.split('-'); return MONTH_NAMES[parseInt(p[1],10)-1]+' '+p[0];
+}
+function daysInMonth(y,m){ return new Date(y,m+1,0).getDate(); }
+function fmt(n){ return '\u20B9'+Math.round(n).toLocaleString('en-IN'); }
+function fmtDay(dstr){
+  var p=dstr.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]);
+  return d.getDate()+' '+MONTH_SHORT[d.getMonth()];
+}
+function fmtFull(dstr){
+  var p=dstr.split('-'); var d=new Date(+p[0],+p[1]-1,+p[2]);
+  return d.getDate()+' '+MONTH_NAMES[d.getMonth()]+' '+d.getFullYear();
+}
+function esc(s){ return String(s).replace(/[&<>"]/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+function todayStr(){
+  var d=new Date(); return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+}
+function totalBudget(){
+  var t=0; CATS.forEach(function(c){ t+= (state.cats[c.id]||0); }); return t;
+}
+function sumExpenses(list){
+  var t=0; (list||state.expenses).forEach(function(e){ t+=e.amt; }); return t;
+}
+function spentByCat(id){
+  var t=0; state.expenses.forEach(function(e){ if(e.cat===id) t+=e.amt; }); return t;
+}
+function daySpend(dateStr){
+  var t=0; state.expenses.forEach(function(e){ if(e.d===dateStr) t+=e.amt; }); return t;
+}
+function safeScroll(el){ try{ if(el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){} }
+var toastTimer=null;
+function toast(msg){
+  var t=$('toast'); if(!t) return;
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer=setTimeout(function(){ t.classList.remove('show'); },2600);
+}
+/* ---------- derived numbers ---------- */
+function derived(){
+  var now=new Date();
+  var y=now.getFullYear(), m=now.getMonth();
+  var dim=daysInMonth(y,m);
+  var day=now.getDate();
+  var spent=sumExpenses();
+  var budget=totalBudget();
+  var left=Math.max(0,budget-spent);
+  var daysLeftIncl=dim-day+1;
+  var safe=daysLeftIncl>0?Math.floor(left/daysLeftIncl):left;
+  var elapsed=day/dim;
+  var rentAmt=0; state.bills.forEach(function(b){ if(b.name==='House rent') rentAmt=b.amt; });
+  var cushion=Math.max(0,state.income-budget-rentAmt);
