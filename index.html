@@ -757,3 +757,73 @@ function renderChart(d){
   var ly=H-24-(daily/max)*(H-48);
   ctx.setLineDash([5,4]); ctx.strokeStyle='#a97b2f'; ctx.lineWidth=1.5;
   ctx.beginPath(); ctx.moveTo(pad,ly); ctx.lineTo(W-pad,ly); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#8a5c10'; ctx.font='11px Inter,sans-serif'; ctx.textAlign='left';
+  ctx.fillText('\u20B9'+daily.toLocaleString('en-IN')+'/day',pad+2,ly-5);
+  data.forEach(function(x,i){
+    var h=(x.amt/max)*(H-48);
+    var bx=pad+i*bw+3, by=H-24-h;
+    ctx.fillStyle=x.amt>daily?'#c05b2e':'#c99a3f';
+    ctx.beginPath();
+    if(ctx.roundRect){ ctx.roundRect(bx,by,bw-6,Math.max(h,2),[3,3,0,0]); ctx.fill(); }
+    else { ctx.fillRect(bx,by,bw-6,Math.max(h,2)); }
+    ctx.fillStyle='#6b543a'; ctx.font='10px Inter,sans-serif'; ctx.textAlign='center';
+    ctx.fillText(String(x.label.split(' ')[0]),pad+i*bw+bw/2,H-8);
+  });
+  var biggest=data.slice().sort(function(a,b){return b.amt-a.amt;})[0];
+  var zeroDays=data.filter(function(x){return x.amt===0;}).length;
+  var note2=$('chartNote');
+  if(note2){ note2.textContent='Biggest day: '+biggest.label+', '+fmt(biggest.amt)+'. '+zeroDays+' of the last 14 days had no spending.'; }
+}
+function noSpendStreak(){
+  var now=new Date();
+  var streak=0;
+  for(var i=0;i<31;i++){
+    var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);
+    if(dt.getMonth()!==now.getMonth()) break;
+    var key=dt.getFullYear()+'-'+('0'+(dt.getMonth()+1)).slice(-2)+'-'+('0'+dt.getDate()).slice(-2);
+    if(daySpend(key)===0){ streak++; } else { break; }
+  }
+  return streak;
+}
+function renderStreak(d){
+  var streak=noSpendStreak();
+  var el=$('streakNum'); if(!el) return;
+  el.innerHTML=streak+' <small>day'+(streak===1?'':'s')+'</small>';
+  var line=$('streakLine');
+  if(line){
+    if(streak>0){
+      var days=[];
+      for(var i=streak-1;i>=0;i--){
+        var dt=new Date(d.y,d.m,d.day-i);
+        days.push(dt.getDate()+' '+MONTH_NAMES[dt.getMonth()]);
+      }
+      line.textContent=days.join(', ')+' \u2014 nothing spent. Your longest this month: '+streak+' day'+(streak===1?'':'s')+'.';
+    } else {
+      line.textContent='You spent something today. A fresh streak starts tomorrow \u2014 one zero day is all it takes.';
+    }
+  }
+  var nums=$('monthNums');
+  if(nums){
+    var spentDays=0,noDays=0,biggest=0;
+    state.expenses.forEach(function(e){ if(e.amt>biggest) biggest=e.amt; });
+    for(var day=1;day<=d.day;day++){
+      var key=d.y+'-'+('0'+(d.m+1)).slice(-2)+'-'+('0'+day).slice(-2);
+      if(daySpend(key)>0) spentDays++; else noDays++;
+    }
+    var avg=d.day>0?Math.round(d.spent/d.day):0;
+    nums.textContent=noDays+' day'+(noDays===1?'':'s')+' with no spending \u00B7 '+spentDays+' days with spending \u00B7 average '+fmt(avg)+' a day \u00B7 biggest single spend '+fmt(biggest)+'.';
+  }
+}
+/* ---------- render: bills + simulator ---------- */
+function renderBills(){
+  var list=$('billList'); if(!list) return;
+  if(!state.bills.length){
+    list.innerHTML='<div class="empty">No bills listed. Add rent and the monthly bills in Settings? For now, this list is empty.</div>';
+    $('billTotal').textContent='No bills due.';
+    return;
+  }
+  var html='';
+  state.bills.forEach(function(b){
+    html+='<div class="bill-row'+(b.paid?' paid':'')+'">'
+      +'<button type="button" class="tick'+(b.paid?' on':'')+'" data-bill="'+b.id+'" aria-label="Mark '+esc(b.name)+' as '+(b.paid?'unpaid':'paid')+'">'+(b.paid?ICONS.check:'')+'</button>'
+      +'<span class="n"><b>'+esc(b.name)+'</b><span>'+esc(b.note)+'</span></span>'
